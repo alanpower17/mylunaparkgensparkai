@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyLunaPark — Demo Design Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --amber: #FFBF00;
+      --cyan: #00FFFF;
+      --green: #22C55E;
+      --violet: #7C3AED;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #020617; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* Stars */
+    .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--d, 3s) ease-in-out infinite alternate; }
+    @keyframes twinkle { 0% { opacity: 0.2; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.3); } }
+
+    /* Brand */
+    .brand-gradient { background: linear-gradient(135deg, #00FFFF, #4A90D9, #22D3EE); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glass { background: rgba(15,23,42,0.85); backdrop-filter: blur(12px); border: 1px solid rgba(0,255,255,0.1); }
+    .card { background: linear-gradient(135deg, #0f172a, #1e293b); border: 1px solid rgba(255,255,255,0.06); }
+
+    /* Neon */
+    .neon-cyan { box-shadow: 0 0 15px rgba(0,255,255,0.4), 0 0 30px rgba(0,255,255,0.2); }
+    .neon-green { box-shadow: 0 0 15px rgba(34,197,94,0.4), 0 0 30px rgba(34,197,94,0.2); }
+    .neon-amber { box-shadow: 0 0 15px rgba(255,191,0,0.4); }
+
+    /* Animations */
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes glow { 0%, 100% { text-shadow: 0 0 10px #00FFFF; } 50% { text-shadow: 0 0 30px #00FFFF, 0 0 60px #4A90D9; } }
+    @keyframes pulse-border { 0%, 100% { border-color: rgba(0,255,255,0.3); } 50% { border-color: rgba(0,255,255,0.8); } }
+
+    .animate-up { animation: slideUp 0.6s ease-out forwards; }
+    .glow-text { animation: glow 3s ease-in-out infinite; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #00FFFF40; border-radius: 3px; }
+
+    .btn-green { background: linear-gradient(135deg, #22C55E, #16A34A); }
+    .btn-amber { background: linear-gradient(135deg, #FFBF00, #F59E0B); color: #020617; }
+    .btn-cyan { background: rgba(0,255,255,0.1); border: 1px solid rgba(0,255,255,0.3); color: #00FFFF; }
+    .btn-violet { background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.4); color: #7C3AED; }
+
+    .tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .digital { font-family: 'Orbitron', monospace; color: #00FFFF; text-shadow: 0 0 20px #00FFFF, 0 0 40px #00FFFF80; }
+
+    .level-card { border-radius: 16px; padding: 20px; }
+  </style>
+</head>
+<body>
+
+<!-- Starry Background -->
+<div id="stars" class="fixed inset-0 z-0 pointer-events-none overflow-hidden"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 glass" style="border-bottom: 1px solid rgba(0,255,255,0.1);">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <img src="https://i.postimg.cc/s2MQPtHH/logo.png" alt="Logo" class="h-10 w-10 object-contain" />
+      <span class="brand-gradient font-black text-xl" style="font-family: 'Orbitron', monospace;">MyLunaPark</span>
+    </div>
+    <div class="flex gap-2">
+      <button class="px-4 py-2 rounded-lg text-sm font-medium btn-cyan">Accedi</button>
+      <button class="px-4 py-2 rounded-lg text-sm font-bold btn-amber" style="border-radius: 10px;">Iscriviti</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="relative z-10 pt-20">
+
+  <!-- HERO SECTION -->
+  <section class="px-4 pt-10 pb-8 text-center">
+    <div class="max-w-3xl mx-auto">
+      <div class="flex justify-center mb-5">
+        <img src="https://i.postimg.cc/qqcVPvq8/logo-e-scritta-senza-sfondo.png" alt="MyLunaPark" class="h-24 object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <h1 class="hidden brand-gradient font-black text-5xl glow-text" style="font-family:'Orbitron',monospace;">MyLunaPark</h1>
+      </div>
+      <p class="text-lg font-semibold mb-2" style="color: #FFBF00;">🎡 Scopri i luna park vicino a te</p>
+      <p class="text-white/50 text-sm mb-8">Riscatta coupon esclusivi e vivi l'avventura!</p>
+
+      <!-- Search bar -->
+      <div class="max-w-lg mx-auto rounded-2xl px-4 py-3 flex items-center gap-3"
+        style="background: rgba(15,23,42,0.9); border: 1px solid rgba(255,191,0,0.3); backdrop-filter: blur(12px);">
+        <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="#FFBF00" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <span class="text-white/30 text-sm">Cerca per nome o città...</span>
+      </div>
+      <div class="flex items-center justify-center gap-1.5 mt-2 text-xs" style="color: #00FFFF;">
+        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Geolocalizzazione attiva — ordinamento per distanza
+      </div>
+    </div>
+  </section>
+
+  <!-- PARKS GRID -->
+  <section class="px-4 pb-10 max-w-6xl mx-auto">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="font-bold text-white text-lg">Luna Park (3)</h2>
+      <span class="text-sm" style="color: #00FFFF;">❤️ Ordinati per preferiti</span>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- CARD 1 (Preferito) -->
+      <div class="card rounded-2xl overflow-hidden cursor-pointer" style="transition: all 0.3s; border: 1px solid rgba(0,255,255,0.2);">
+        <div class="relative" style="padding-bottom: 56.25%;">
+          <div class="absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, #0a1628, #1a2a4a);">
+            <span class="text-5xl">🎡</span>
+          </div>
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, transparent 60%)"></div>
+          <!-- Heart (filled = preferito) -->
+          <div class="absolute top-3 right-3 p-2 rounded-full" style="background: rgba(2,6,23,0.7); border: 1px solid rgba(255,255,255,0.1);">
+            <svg class="w-4 h-4 fill-red-500 text-red-500" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <!-- Distance badge -->
+          <div class="absolute bottom-12 left-3">
+            <span class="tag" style="background: rgba(0,255,255,0.15); color: #00FFFF; border: 1px solid rgba(0,255,255,0.3);">📍 A 1.2 km da te</span>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-white text-lg mb-1">Luna Park Roma Sud</h3>
+          <div class="text-white/50 text-sm mb-3">📍 Roma</div>
+          <button class="w-full py-3 rounded-xl font-bold text-sm text-white btn-green neon-green">🎟️ Coupon Disponibili →</button>
+        </div>
+      </div>
+
+      <!-- CARD 2 (Normale) -->
+      <div class="card rounded-2xl overflow-hidden cursor-pointer" style="transition: all 0.3s;">
+        <div class="relative" style="padding-bottom: 56.25%;">
+          <div class="absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, #1a0a28, #2a1a4a);">
+            <span class="text-5xl">🎠</span>
+          </div>
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, transparent 60%)"></div>
+          <div class="absolute top-3 right-3 p-2 rounded-full" style="background: rgba(2,6,23,0.7); border: 1px solid rgba(255,255,255,0.1);">
+            <svg class="w-4 h-4 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="absolute top-3 left-3">
+            <span class="tag" style="background: rgba(124,58,237,0.8); color: white;">🔒 Privato</span>
+          </div>
+          <div class="absolute bottom-12 left-3">
+            <span class="tag" style="background: rgba(0,255,255,0.15); color: #00FFFF; border: 1px solid rgba(0,255,255,0.3);">📍 A 3.7 km da te</span>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-white text-lg mb-1">Magic World Milano</h3>
+          <div class="text-white/50 text-sm mb-3">📍 Milano</div>
+          <button class="w-full py-3 rounded-xl font-bold text-sm text-white btn-green">🎟️ Coupon Disponibili →</button>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card rounded-2xl overflow-hidden cursor-pointer" style="transition: all 0.3s;">
+        <div class="relative" style="padding-bottom: 56.25%;">
+          <div class="absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, #0a2a1a, #1a4a2a);">
+            <span class="text-5xl">🎪</span>
+          </div>
+          <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, transparent 60%)"></div>
+          <div class="absolute top-3 right-3 p-2 rounded-full" style="background: rgba(2,6,23,0.7); border: 1px solid rgba(255,255,255,0.1);">
+            <svg class="w-4 h-4 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-bold text-white text-lg mb-1">Wonderland Napoli</h3>
+          <div class="text-white/50 text-sm mb-3">📍 Napoli</div>
+          <button class="w-full py-3 rounded-xl font-bold text-sm text-white btn-green">🎟️ Coupon Disponibili →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEMO SECTIONS ===== -->
+  <div class="max-w-6xl mx-auto px-4 pb-16 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- COUPON CARD DEMO -->
+    <div>
+      <h2 class="font-bold text-white text-lg mb-4" style="color: #FFBF00;">🎟️ Esempio Coupon</h2>
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="h-28 flex items-center justify-center" style="background: linear-gradient(135deg, #0a1628, #152040);">
+          <span class="text-4xl">🎢</span>
+        </div>
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h4 class="font-bold text-white">Montagne Russe Express</h4>
+            <span class="tag" style="background: rgba(34,197,94,0.15); color: #22C55E; border: 1px solid rgba(34,197,94,0.3);">-50%</span>
+          </div>
+          <div class="text-white/40 text-sm mb-2">👤 Mario Rossi</div>
+          <div class="flex gap-2 mb-3">
+            <span class="tag" style="background: rgba(255,191,0,0.1); color: #FFBF00; border: 1px solid rgba(255,191,0,0.2);">⚡ Validazione Rapida</span>
+            <span class="tag" style="background: rgba(124,58,237,0.1); color: #7C3AED; border: 1px solid rgba(124,58,237,0.2);">✅ Approvato</span>
+          </div>
+          <button class="w-full py-3 rounded-xl font-bold text-white text-sm btn-green neon-green">⚡ USA ORA</button>
+        </div>
+      </div>
+
+      <!-- COUPON QR DEMO -->
+      <div class="card rounded-2xl overflow-hidden mt-4">
+        <div class="p-4">
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h4 class="font-bold text-white">Casa dei Fantasmi</h4>
+            <span class="tag" style="background: rgba(34,197,94,0.15); color: #22C55E; border: 1px solid rgba(34,197,94,0.3);">€3 OFF</span>
+          </div>
+          <div class="flex gap-2 mb-3">
+            <span class="tag" style="background: rgba(0,255,255,0.1); color: #00FFFF; border: 1px solid rgba(0,255,255,0.2);">📱 QR Code</span>
+          </div>
+          <!-- Cooldown state -->
+          <div class="w-full py-3 rounded-xl flex items-center justify-center gap-2 text-sm" style="background: rgba(255,255,255,0.05); color: #94A3B8;">
+            ⏱ Disponibile tra <span class="digital ml-1">06:23:41</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANTI-SCREENSHOT + GAMIFICATION -->
+    <div>
+      <!-- Anti-Screenshot Preview -->
+      <h2 class="font-bold text-white text-lg mb-4" style="color: #FFBF00;">✅ Coupon Attivo (Anti-Screenshot)</h2>
+      <div class="rounded-2xl p-6 text-center mb-4" style="background: linear-gradient(135deg, #0f172a, #1e293b); border: 2px solid rgba(34,197,94,0.4); box-shadow: 0 0 40px rgba(34,197,94,0.2);">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3" style="background: rgba(34,197,94,0.15); border: 2px solid rgba(34,197,94,0.4);">
+          <svg class="w-8 h-8 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-black text-xl mb-1" style="color: #22C55E; font-family: 'Orbitron', monospace;">COUPON ATTIVO!</h3>
+        <p class="text-white/50 text-sm mb-3">Mostra questa schermata all'operatore</p>
+        <div class="rounded-xl p-3 mb-4" style="background: rgba(34,197,94,0.05); border: 1px solid rgba(34,197,94,0.2);">
+          <div class="text-white font-semibold mb-1">Montagne Russe Express</div>
+          <div class="text-4xl font-black digital">-50%</div>
+        </div>
+        <div class="digital text-5xl font-black mb-2">04:23</div>
+        <div class="text-white/30 text-xs">La schermata si chiuderà automaticamente</div>
+      </div>
+
+      <!-- Gamification -->
+      <h2 class="font-bold text-white text-lg mb-4" style="color: #FFBF00;">🏆 Sistema Livelli</h2>
+      <div class="space-y-3">
+        <div class="level-card" style="background: rgba(205,127,50,0.1); border: 2px solid rgba(205,127,50,0.3);">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">🥉</span>
+              <span class="font-black text-xl" style="color: #CD7F32; font-family: 'Orbitron', monospace;">Bronzo</span>
+            </div>
+            <span class="font-black text-2xl" style="color: #CD7F32;">7 riscatti</span>
+          </div>
+          <div class="text-white/40 text-xs mb-2">Verso Argento (4 mancanti)</div>
+          <div class="h-2 rounded-full" style="background: rgba(255,255,255,0.1);">
+            <div class="h-full rounded-full" style="width: 63%; background: linear-gradient(90deg, #CD7F32, #A0522D);"></div>
+          </div>
+        </div>
+        <div class="level-card" style="background: rgba(192,192,192,0.1); border: 2px solid rgba(192,192,192,0.3);">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="text-2xl">🥈</span><span class="font-black" style="color: #C0C0C0; font-family: 'Orbitron', monospace;">Argento</span></div>
+            <span class="text-white/40 text-sm">11 riscatti</span>
+          </div>
+        </div>
+        <div class="level-card" style="background: rgba(255,191,0,0.1); border: 2px solid rgba(255,191,0,0.3);">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="text-2xl">🥇</span><span class="font-black" style="color: #FFBF00; font-family: 'Orbitron', monospace;">Oro</span></div>
+            <span class="text-white/40 text-sm">31+ riscatti</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLE SELECTOR DEMO -->
+    <div>
+      <h2 class="font-bold text-white text-lg mb-4" style="color: #FFBF00;">👤 Selezione Ruolo (Registrazione)</h2>
+      <div class="rounded-2xl p-5" style="background: rgba(15,23,42,0.9); border: 1px solid rgba(0,255,255,0.15);">
+        <p class="text-white/50 text-sm mb-3">Tipo di account</p>
+        <div class="grid grid-cols-3 gap-2 mb-4">
+          <div class="p-3 rounded-xl text-center" style="background: rgba(255,191,0,0.15); border: 2px solid rgba(255,191,0,0.5); color: #FFBF00;">
+            <div class="text-2xl mb-1">🎡</div>
+            <div class="font-semibold text-xs">ParkLover</div>
+          </div>
+          <div class="p-3 rounded-xl text-center" style="background: rgba(124,58,237,0.08); border: 2px solid rgba(124,58,237,0.2); color: rgba(124,58,237,0.5);">
+            <div class="text-2xl mb-1">🎪</div>
+            <div class="font-semibold text-xs">Organizzatore</div>
+          </div>
+          <div class="p-3 rounded-xl text-center" style="background: rgba(0,255,255,0.05); border: 2px solid rgba(0,255,255,0.15); color: rgba(0,255,255,0.5);">
+            <div class="text-2xl mb-1">🎠</div>
+            <div class="font-semibold text-xs">Gestore</div>
+          </div>
+        </div>
+        <!-- Privacy checkbox -->
+        <div class="flex items-start gap-3 p-3 rounded-xl" style="background: rgba(34,197,94,0.05); border: 1px solid rgba(34,197,94,0.2);">
+          <div class="w-5 h-5 rounded-md flex items-center justify-center mt-0.5" style="background: #22C55E;">
+            <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <span class="text-xs text-white/60 leading-relaxed">Accetto i <span style="color: #00FFFF;" class="underline">Termini di Servizio e la Privacy Policy</span> (GDPR) e autorizzo il trattamento dei miei dati personali.</span>
+        </div>
+        <button class="w-full mt-4 py-3 rounded-xl font-bold text-base btn-amber" style="border-radius: 12px;">
+          Crea Account
+        </button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD QUICK VIEW -->
+    <div>
+      <h2 class="font-bold text-white text-lg mb-4" style="color: #FFBF00;">📊 Dashboard Admin — Metriche</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl p-4 text-center" style="background: rgba(0,255,255,0.08); border: 1px solid rgba(0,255,255,0.2);">
+          <div class="font-black text-3xl mb-1" style="color: #00FFFF; font-family: 'Orbitron', monospace;">14</div>
+          <div class="text-white/40 text-xs">Parchi Totali</div>
+        </div>
+        <div class="rounded-2xl p-4 text-center" style="background: rgba(255,191,0,0.08); border: 1px solid rgba(255,191,0,0.2);">
+          <div class="font-black text-3xl mb-1" style="color: #FFBF00; font-family: 'Orbitron', monospace;">248</div>
+          <div class="text-white/40 text-xs">Utenti</div>
+        </div>
+        <div class="rounded-2xl p-4 text-center" style="background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.2);">
+          <div class="font-black text-3xl mb-1" style="color: #7C3AED; font-family: 'Orbitron', monospace;">23</div>
+          <div class="text-white/40 text-xs">Organizzatori</div>
+        </div>
+        <div class="rounded-2xl p-4 text-center" style="background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2);">
+          <div class="font-black text-3xl mb-1" style="color: #22C55E; font-family: 'Orbitron', monospace;">1.2K</div>
+          <div class="text-white/40 text-xs">Riscatti Globali</div>
+        </div>
+      </div>
+
+      <!-- Pending park action -->
+      <div class="mt-4 rounded-2xl p-4" style="background: rgba(255,191,0,0.05); border: 1px solid rgba(255,191,0,0.2);">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-bold text-white text-sm">🏟️ FunPark Torino</span>
+          <span class="tag status-pending" style="background: rgba(255,191,0,0.1); color: #FFBF00; border: 1px solid rgba(255,191,0,0.3);">In attesa</span>
+        </div>
+        <div class="flex gap-2">
+          <button class="flex-1 py-2 rounded-lg text-xs font-bold" style="background: rgba(34,197,94,0.15); color: #22C55E; border: 1px solid rgba(34,197,94,0.3);">✅ Approva</button>
+          <button class="flex-1 py-2 rounded-lg text-xs font-bold" style="background: rgba(255,191,0,0.1); color: #FFBF00; border: 1px solid rgba(255,191,0,0.3);">✏️ Modifica</button>
+          <button class="flex-1 py-2 rounded-lg text-xs font-bold" style="background: rgba(239,68,68,0.1); color: #EF4444; border: 1px solid rgba(239,68,68,0.3);">❌ Rifiuta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECH STACK FOOTER -->
+  <div class="px-4 pb-8 max-w-6xl mx-auto">
+    <div class="rounded-2xl p-6 text-center" style="background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.05);">
+      <p class="font-bold mb-3" style="color: #00FFFF; font-family: 'Orbitron', monospace;">STACK TECNOLOGICO</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        {['React 18 + Vite', 'Firebase Auth', 'Firestore', 'Tailwind CSS', 'PWA', 'QR Code', 'Geolocation API', 'GDPR Compliant'].map((tech, i) => `
+          <span class="tag" style="background: rgba(0,255,255,0.08); color: rgba(0,255,255,0.7); border: 1px solid rgba(0,255,255,0.15);">${tech}</span>
+        `).join('')}
+      </div>
+      <p class="text-white/20 text-xs mt-4">📋 Per il deploy completo: configura Firebase e lancia <code class="text-cyan-400">npm run dev</code></p>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // Generate stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    const duration = Math.random() * 4 + 2;
+    const delay = Math.random() * 5;
+    star.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      width: ${size}px;
+      height: ${size}px;
+      opacity: ${Math.random() * 0.7 + 0.2};
+      --d: ${duration}s;
+      animation-delay: ${delay}s;
+    `;
+    starsContainer.appendChild(star);
+  }
+
+  // Tech stack tags
+  const techStack = ['React 18 + Vite', 'Firebase Auth', 'Firestore', 'Tailwind CSS', 'PWA', 'QR Code', 'Geolocation API', 'GDPR Compliant'];
+  const techContainer = document.querySelector('.flex.flex-wrap.justify-center.gap-3');
+  if (techContainer) {
+    techContainer.innerHTML = techStack.map(tech => `
+      <span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(0,255,255,0.08);color:rgba(0,255,255,0.7);border:1px solid rgba(0,255,255,0.15);">${tech}</span>
+    `).join('');
+  }
+
+  // Live timer
+  const timers = document.querySelectorAll('.digital');
+  timers.forEach(t => {
+    if (t.textContent.includes(':')) {
+      let [m, s] = t.textContent.split(':').map(Number);
+      setInterval(() => {
+        s--;
+        if (s < 0) { s = 59; m--; }
+        if (m < 0) { m = 4; s = 59; }
+        t.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      }, 1000);
+    }
+  });
+</script>
+</body>
+</html>
